@@ -12,164 +12,63 @@
   <a href="https://github.com/entropy-cloud/nop-entropy">
     <img src="https://img.shields.io/github/stars/entropy-cloud/nop-entropy?style=social" alt="nop-entropy stars" />
   </a>
-  <a href="https://github.com/entropy-cloud/nop-chaos">
-    <img src="https://img.shields.io/github/stars/entropy-cloud/nop-chaos?style=social" alt="nop-chaos stars" />
-  </a>
   <a href="https://github.com/entropy-cloud/nop-chaos-flux">
     <img src="https://img.shields.io/github/stars/entropy-cloud/nop-chaos-flux?style=social" alt="nop-chaos-flux stars" />
   </a>
   <img src="https://img.shields.io/github/followers/entropy-cloud?style=social" alt="followers" />
 </p>
 
-<p align="center">
-  <strong>Nop is nOt Programming</strong> — a next-generation low-code platform built from scratch<br/>
-  based on the principles of <strong>Reversible Computation</strong> and <strong>Language-Oriented Programming</strong>.
-</p>
-
 ---
 
-## Philosophy
+## Why Nop is Different
 
-> Reversible Computation: the next-generation software construction theory.
+Nop Platform is built on a mathematical formula:
 
-Traditional low-code platforms inevitably hit the limits of enumeration-based approaches. Nop Platform transcends component technology at the theoretical level through [Reversible Computation](https://nop-platform.github.io/) and [XLang](https://github.com/entropy-cloud/nop-entropy), effectively solving the problem of coarse-grained software reuse.
+```
+App = Delta x-extends Generator<DSL>
+```
+
+This formula comes from **[Reversible Computation](https://nop-platform.github.io/)** — a new software construction theory. It introduces a concept that traditional component technology lacks: **Delta (差量)** — a structured, composable difference that includes inverse elements (negative parts).
+
+**Component reuse says: "Only identical parts can be reused."**
+**Reversible Computation says: "Anything related can be reused through Delta."**
+
+This means:
+- You can customize a complete software product without touching its source code — customizations live in independent Delta files
+- Delta composes and decomposes freely — different customers get different Delta, all叠加 on the same base product
+- Cost of change is proportional to the size of the change, not the size of the system
+- The entire software stack — from business models to code generation to runtime — follows the same evolution law
+
+In short: **other technologies innovate on "how to write code better"; Nop innovates on "how to make code evolve by itself."**
 
 ---
 
 ## Core Projects
 
-### Backend — [nop-entropy](https://github.com/entropy-cloud/nop-entropy)
+### [nop-entropy](https://github.com/entropy-cloud/nop-entropy) — Backend
 
-The backend of Nop Platform, implemented in Java with **zero dependency on Spring or other third-party frameworks**.
+Java 21 backend with **zero Spring dependency**. Every engine (GraphQL, ORM, Workflow, Report, Rule, Batch, IoC) is built from scratch on new principles. Auto-generate GraphQL/REST/gRPC services from Excel data models. [XLang](https://github.com/entropy-cloud/nop-entropy) is a domain language workbench — define a DSL, get parser, validator, IDE plugin, and debugger automatically. GraalVM native compilation supported.
 
-- **GraphQL Engine** — auto-generate GraphQL/REST/gRPC services from Excel data models
-- **ORM Engine** — next-generation ORM built from scratch
-- **Workflow Engine** — human-task approval workflows & DAG task orchestration
-- **Report Engine** — Chinese-style reports from Word/Excel templates
-- **Rule Engine** — decision tables and matrices via Excel
-- **Batch Engine** — distributed batch processing (SpringBatch + XXLJob alternative)
-- **IoC Container** — declarative dependency injection, no Spring required
-- **XLang** — domain language workbench with DSL support, IDE plugins, and debugger
-- **AutoTest** — model-driven record/replay testing framework
-- **GraalVM Native** — compile to native executables for ultra-fast startup
+### [nop-chaos-flux](https://github.com/entropy-cloud/nop-chaos-flux) — Low-Code Runtime
 
-Supports integration with **Quarkus**, **Spring Boot**, and **Solon**.
+Schema-driven rendering framework on **React 19 + TypeScript + Zustand + Vite**. Built around seven compact primitives (Template, ScopeRef, Value, Resource, Reaction, Capability, Host Projection) — one coherent execution model from simple forms to complex designer workbenches. Includes integrated Flow / Report / Spreadsheet / Word designers.
 
-### Frontend (Legacy) — [nop-chaos](https://github.com/entropy-cloud/nop-chaos)
+### [nop-chaos-next](https://github.com/entropy-cloud/nop-chaos-next) — Application Framework
 
-The original frontend of Nop Platform, built on **Vue 3 + AMIS + Ant Design Vue**.
+Frontend application scaffold with **Extension + Plugin** system and SystemJS remote plugin loading. Multi-tenant, multi-theme, i18n. For business teams building enterprise apps.
 
-- Schema-driven page rendering via Baidu AMIS
-- Visual page editor (AMIS Editor)
-- LogicFlow workflow designer
-- xSpreadsheet spreadsheet integration
+### [attractor-guided-engineering-template](https://github.com/entropy-cloud/attractor-guided-engineering-template) — AI Engineering (AGE)
 
-### Frontend (Next Generation) — [nop-chaos-flux](https://github.com/entropy-cloud/nop-chaos-flux) & [nop-chaos-next](https://github.com/entropy-cloud/nop-chaos-next)
-
-Two complementary frontend projects built on the modern stack (**React 19 + TypeScript 5.9 + Zustand + Vite 8**):
-
-| | [nop-chaos-flux](https://github.com/entropy-cloud/nop-chaos-flux) | [nop-chaos-next](https://github.com/entropy-cloud/nop-chaos-next) |
-|---|---|---|
-| **Positioning** | Low-code runtime & rendering framework | Frontend application framework & scaffold |
-| **Core** | Seven primitives runtime | Extension + Plugin system |
-| **Rendering** | Custom renderer (independent from AMIS) | Based on AMIS (React 19 migrated) |
-| **Use Case** | Platform teams building low-code infrastructure | Business teams building enterprise apps |
-| **Designers** | Built-in Flow / Report / Spreadsheet / Word designers | Integrates third-party designers |
-
-**Flux** = "How to generate UI from JSON" (foundational runtime)
-**Next** = "How to build extensible business applications" (application framework)
+A methodology template for AI-assisted development at scale. Instead of asking "how to constrain AI", AGE asks: **what stable structure should the project keep converging toward?** Owner documentation is the attractor; plans, tests, audits, and logs are harnesses that measure convergence.
 
 ---
 
-## AI Engineering
+## Links
 
-### [attractor-guided-engineering-template](https://github.com/entropy-cloud/attractor-guided-engineering-template)
-
-A best-practices template for **AI-assisted development at scale** — **Attractor-Guided Engineering (AGE)**.
-
-AGE asks: *What should this repository keep converging toward as humans and AI change it over time?*
-
-- Turns your repository into institutional infrastructure where AI agents can work sustainably
-- Converges around **owner documentation** as a stable attractor across sessions
-- Lean default path: raw input → requirements → design → route → plan → implement → verify → closure
-- Plan audit and closure audit built into the control loop
-- Ready-to-use directory structure: `docs/context/`, `docs/backlog/`, `docs/requirements/`, `docs/design/`, `docs/architecture/`, `docs/plans/`, `docs/audits/`, `docs/logs/`, `docs/bugs/`, `docs/skills/`, `docs/lessons/`
-
----
-
-## Ecosystem
-
-| Project | Description |
-|---------|-------------|
-| [nop-extensions](https://github.com/entropy-cloud/nop-extensions) | Integration with Solon framework and other extensions |
-| [nop-kernel](https://github.com/entropy-cloud/nop-kernel) | Core reversible computation implementation |
-| [nop-app-mall](https://github.com/entropy-cloud/nop-app-mall) | Demo app — mall system built with Nop Platform |
-| [nop-for-ruoyi](https://github.com/entropy-cloud/nop-for-ruoyi) | Integration with Ruoyi framework |
-| [nop-for-ruoyi-vue3](https://github.com/entropy-cloud/nop-for-ruoyi-vue3) | Integration with Ruoyi Vue3 |
-| [awesome-nop](https://github.com/entropy-cloud/awesome-nop) | Curated list of Nop Platform resources |
-| [entropy-cloud.github.io](https://github.com/entropy-cloud/entropy-cloud.github.io) | Official documentation site |
-
----
-
-## Architecture at a Glance
-
-```
-                    ┌─────────────────────────────────────┐
-                    │          Nop Platform 2.0            │
-                    ├──────────────────┬──────────────────┤
-                    │    Backend       │     Frontend      │
-                    │  (nop-entropy)   │  (nop-chaos-*)    │
-                    ├──────────────────┼──────────────────┤
-                    │  GraphQL Engine  │  Flux Runtime     │
-                    │  ORM Engine      │  Flow Designer    │
-                    │  Workflow Engine │  Report Designer  │
-                    │  Report Engine   │  AMIS Integration │
-                    │  Rule Engine     │  Plugin System    │
-                    │  Batch Engine    │  Extension System │
-                    │  IoC Container   │                   │
-                    │  XLang / DSL     │                   │
-                    ├──────────────────┴──────────────────┤
-                    │   Reversible Computation Theory      │
-                    │   Language-Oriented Programming      │
-                    │   GraalVM Native Compilation         │
-                    └─────────────────────────────────────┘
-```
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-|-------|-------------|
-| **Backend** | Java 21, Maven, XLang, GraalVM, Quarkus/Spring/Solon |
-| **Frontend (Legacy)** | Vue 3, AMIS, Ant Design Vue, Vite |
-| **Frontend (Next Gen)** | React 19, TypeScript 5.9, Zustand, Vite 8, TailwindCSS 4 |
-| **AI Engineering** | AGE methodology, owner-doc-driven development |
-
----
-
-## Quick Links
-
-| Resource | Link |
-|----------|------|
-| Documentation | https://nop-platform.github.io/ |
-| Backend Source | https://github.com/entropy-cloud/nop-entropy |
-| Frontend Source (Legacy) | https://github.com/entropy-cloud/nop-chaos |
-| Frontend Source (Flux) | https://github.com/entropy-cloud/nop-chaos-flux |
-| Frontend Source (Next) | https://github.com/entropy-cloud/nop-chaos-next |
-| AI Engineering Template | https://github.com/entropy-cloud/attractor-guided-engineering-template |
-| Gitee Mirror | https://gitee.com/canonical-entropy/nop-entropy |
-| GitCode Mirror | https://gitcode.com/canonical-entropy/nop-entropy |
-| Discussion (GitCode) | https://gitcode.com/org/nop-platform/discussion |
-| Zhihu | https://www.zhihu.com/people/canonical-entropy |
-
----
-
-## License
-
-- Frontend: **MIT**
-- Backend: **AGPL 3.0** (free commercial use for SMEs under Apache 2.0-like terms — keep copyright notices)
-- Core packages (`nop-api-support`, `nop-commons`, `nop-core`): **Apache 2.0**
+- **Documentation**: https://nop-platform.github.io/
+- **Gitee Mirror**: https://gitee.com/canonical-entropy/nop-entropy
+- **Zhihu**: https://www.zhihu.com/people/canonical-entropy
+- **Community**: https://gitcode.com/org/nop-platform/discussion
 
 ---
 
